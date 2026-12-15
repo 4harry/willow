@@ -6,25 +6,34 @@
 const UI = {
   sr: {
     htmlLang: 'sr-Latn', hero: ['Meni', ''], note: 'Hrana, kafa i pića. Sve cene su u dinarima (RSD).',
-    sections: 'Delovi menija', language: 'Jezik', vegan: 'vegansko', new: 'novo',
+    sections: 'Delovi menija', language: 'Jezik', switchLang: 'Promeni jezik',
+    themeLight: 'Svetla tema', themeDark: 'Tamna tema', toTop: 'Na vrh',
+    vegan: 'vegansko', new: 'novo',
     photo: 'Pogledaj fotografiju', photos: 'fotografije', close: 'Zatvori', prev: 'Prethodna', next: 'Sledeća',
-    wifi: 'Wi-Fi', network: 'Mreža', password: 'Lozinka', copy: 'Kopiraj', copied: 'Kopirano',
+    wifi: 'Wi-Fi', network: 'Mreža', password: 'Lozinka', copy: 'Kopiraj', copied: '✓ Kopirano',
+    address: 'Adresa', hours: 'Radno vreme', map: 'Otvori mapu',
     find: 'Pratite nas', instagram: 'Instagram', review: 'Ostavite recenziju', skip: 'Pređi na meni',
     rsd: 'dinara', heroAlt: 'Sto sa fokačama, tartinom, kolačima i pićima iz Willow menija'
   },
   en: {
     htmlLang: 'en', hero: ['Menu', ''], note: 'Food, coffee and drinks. All prices are in Serbian dinars (RSD).',
-    sections: 'Menu sections', language: 'Language', vegan: 'vegan', new: 'new',
+    sections: 'Menu sections', language: 'Language', switchLang: 'Switch language',
+    themeLight: 'Switch to light theme', themeDark: 'Switch to dark theme', toTop: 'Back to top',
+    vegan: 'vegan', new: 'new',
     photo: 'View photo', photos: 'photos', close: 'Close', prev: 'Previous', next: 'Next',
-    wifi: 'Wi-Fi', network: 'Network', password: 'Password', copy: 'Copy', copied: 'Copied',
+    wifi: 'Wi-Fi', network: 'Network', password: 'Password', copy: 'Copy', copied: '✓ Copied',
+    address: 'Address', hours: 'Hours', map: 'Open map',
     find: 'Find us', instagram: 'Instagram', review: 'Leave a review', skip: 'Skip to menu',
     rsd: 'dinars', heroAlt: 'A table with focaccia, tartine, cakes and drinks from the Willow menu'
   },
   ru: {
     htmlLang: 'ru', hero: ['Меню', ''], note: 'Еда, кофе и напитки. Все цены указаны в сербских динарах (RSD).',
-    sections: 'Разделы меню', language: 'Язык', vegan: 'веган', new: 'новинка',
+    sections: 'Разделы меню', language: 'Язык', switchLang: 'Сменить язык',
+    themeLight: 'Светлая тема', themeDark: 'Тёмная тема', toTop: 'Наверх',
+    vegan: 'веган', new: 'новинка',
     photo: 'Открыть фото', photos: 'фото', close: 'Закрыть', prev: 'Предыдущее', next: 'Следующее',
-    wifi: 'Wi-Fi', network: 'Сеть', password: 'Пароль', copy: 'Скопировать', copied: 'Скопировано',
+    wifi: 'Wi-Fi', network: 'Сеть', password: 'Пароль', copy: 'Скопировать', copied: '✓ Скопировано',
+    address: 'Адрес', hours: 'Часы работы', map: 'Открыть на карте',
     find: 'Мы в сети', instagram: 'Instagram', review: 'Оставить отзыв', skip: 'Перейти к меню',
     rsd: 'динаров', heroAlt: 'Стол с фокаччей, тартином, десертами и напитками из меню Willow'
   }
@@ -33,7 +42,12 @@ const UI = {
 const INFO = {
   wifi: { network: 'Willow_We_Love', password: 'Willow2025' },
   instagram: 'https://www.instagram.com/willow.we.love/',
-  review: 'https://maps.app.goo.gl/Ed55S772WbZNo2HW9?g_st=ipc'
+  review: 'https://maps.app.goo.gl/Ed55S772WbZNo2HW9?g_st=ipc',
+  /* Раскомментируйте и заполните, когда будете готовы добавить адрес и часы работы:
+  address: { sr: 'Ulica i broj, Beograd', en: 'Street & number, Belgrade', ru: 'Улица и дом, Белград' },
+  hours: { sr: 'Pon–Ned: 08:00–22:00', en: 'Mon–Sun: 08:00–22:00', ru: 'Пн–Вс: 08:00–22:00' },
+  map: 'https://maps.app.goo.gl/Ed55S772WbZNo2HW9?g_st=ipc'
+  */
 };
 
 const MENU = [

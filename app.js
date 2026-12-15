@@ -19,6 +19,26 @@
     return 'en';
   }
 
+  function isDark() {
+    const t = document.documentElement.dataset.theme;
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function syncThemeLabel() {
+    const u = UI[lang];
+    const btn = $('theme-toggle');
+    if (btn) btn.setAttribute('aria-label', isDark() ? u.themeLight : u.themeDark);
+  }
+
+  function toggleTheme() {
+    const next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('willow-theme', next); } catch (e) {}
+    syncThemeLabel();
+  }
+
   const title = (t) => Array.isArray(t) ? `${esc(t[0])} <em>${esc(t[1])}</em>` : esc(t);
   const plain = (t) => Array.isArray(t) ? t.join(' ') : t;
 
@@ -51,12 +71,23 @@
     return `<li class="card"><button class="ph" type="button" data-key="${key}" aria-label="${esc(u.photo)}: ${esc(name)}">${img(it.ph[0], '')}</button><div class="head"><div class="name">${esc(name)}${tags(it, u)}</div>${price(it, u)}</div>${it.d ? `<p class="desc">${esc(it.d[lang])}</p>` : ''}</li>`;
   }
 
+  function setLang(next) {
+    lang = next;
+    try { localStorage.setItem('willow-lang', lang); } catch (err) {}
+    render();
+  }
+
   function render() {
     const u = UI[lang];
     document.documentElement.lang = u.htmlLang;
     $('skip').textContent = u.skip;
     $('lang').setAttribute('aria-label', u.language);
     document.querySelectorAll('#lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    $('nav-lang').textContent = lang.toUpperCase();
+    $('nav-lang').setAttribute('aria-label', u.switchLang);
+    $('to-top').setAttribute('aria-label', u.toTop);
+    syncThemeLabel();
+
     $('hero-title').innerHTML = `Willow <em>${esc(u.hero[0])}</em>`;
     $('hero-note').textContent = u.note;
     $('hero-img').alt = u.heroAlt;
@@ -71,16 +102,17 @@
       html += `<section class="group" aria-labelledby="g-${g.id}"><h2 id="g-${g.id}">${esc(g.t[lang])}</h2>`;
       for (const s of g.sections) {
         nav += `<li><a href="#${s.id}" data-sec="${s.id}">${esc(plain(s.t[lang]))}</a></li>`;
+        const note = s.note && s.note[lang] ? `<p class="sec-note">${esc(s.note[lang])}</p>` : '';
         const items = s.items.map((it, i) => {
           const key = `${s.id}-${i}`;
           index[key] = it;
           return s.panel ? cardHTML(it, key, u) : rowHTML(it, key, u);
         }).join('');
         if (s.panel) {
-          html += `<section class="sec panel" id="${s.id}" aria-labelledby="h-${s.id}"><h3 id="h-${s.id}">${title(s.t[lang])}</h3><ul class="cards ${s.panel}">${items}</ul></section>`;
+          html += `<section class="sec panel" id="${s.id}" aria-labelledby="h-${s.id}"><h3 id="h-${s.id}">${title(s.t[lang])}</h3>${note}<ul class="cards ${s.panel}">${items}</ul></section>`;
         } else {
           const hasPh = s.items.some((it) => it.ph && it.ph.length);
-          html += `<section class="sec${hasPh ? ' has-photos' : ''}" id="${s.id}" aria-labelledby="h-${s.id}"><h3 id="h-${s.id}">${title(s.t[lang])}</h3><ul class="list${s.one ? ' one' : ''}">${items}</ul></section>`;
+          html += `<section class="sec${hasPh ? ' has-photos' : ''}" id="${s.id}" aria-labelledby="h-${s.id}"><h3 id="h-${s.id}">${title(s.t[lang])}</h3>${note}<ul class="list${s.one ? ' one' : ''}">${items}</ul></section>`;
         }
       }
       html += '</section>';
@@ -88,14 +120,20 @@
     $('nav-list').innerHTML = nav;
     $('menu').innerHTML = html;
 
+    const visitRows = [];
+    if (INFO.address && INFO.address[lang]) visitRows.push(`<dt>${esc(u.address)}</dt><dd>${esc(INFO.address[lang])}</dd>`);
+    if (INFO.hours && INFO.hours[lang]) visitRows.push(`<dt>${esc(u.hours)}</dt><dd>${esc(INFO.hours[lang])}</dd>`);
+    const visitHTML = visitRows.length ? `<dl class="wifi visit">${visitRows.join('')}</dl>` : '';
+    const mapBtn = INFO.map ? `<a class="btn" href="${INFO.map}" target="_blank" rel="noopener">${esc(u.map)}</a>` : '';
+
     $('foot').innerHTML = `
       <div><h2>${esc(u.wifi)}</h2>
         <dl class="wifi">
           <dt>${esc(u.network)}</dt><dd>${esc(INFO.wifi.network)}</dd>
           <dt>${esc(u.password)}</dt><dd><span id="wifi-pass">${esc(INFO.wifi.password)}</span> <button class="btn small" type="button" id="copy-pass">${esc(u.copy)}</button><span class="vh" role="status" id="copy-status"></span></dd>
-        </dl></div>
+        </dl>${visitHTML}</div>
       <div><h2>${esc(u.find)}</h2>
-        <div class="links"><a class="btn fill" href="${INFO.instagram}" target="_blank" rel="noopener">${esc(u.instagram)}</a><a class="btn" href="${INFO.review}" target="_blank" rel="noopener">${esc(u.review)}</a></div>
+        <div class="links"><a class="btn fill" href="${INFO.instagram}" target="_blank" rel="noopener">${esc(u.instagram)}</a><a class="btn" href="${INFO.review}" target="_blank" rel="noopener">${esc(u.review)}</a>${mapBtn}</div>
         <p class="fine">Willow coffee shop · ${esc(u.note.split('. ').slice(1).join('. '))}</p></div>`;
     spy();
   }
@@ -122,6 +160,19 @@
     }, { rootMargin: '-18% 0px -72% 0px' });
     document.querySelectorAll('.sec').forEach((s) => io.observe(s));
   }
+
+  /* Show floating back-to-top and sticky quick-language button when scrolled */
+  const toTopBtn = $('to-top');
+  const navLangBtn = $('nav-lang');
+  function onScroll() {
+    const y = window.scrollY;
+    toTopBtn.hidden = y < 420;
+    navLangBtn.hidden = y < 140;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  navLangBtn.addEventListener('click', () => setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]));
+  $('theme-toggle').addEventListener('click', toggleTheme);
 
   /* Photo dialog */
   const dlg = $('dlg');
@@ -155,6 +206,27 @@
     if (e.key === 'ArrowRight') step(1);
   });
 
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      if (document.execCommand('copy')) done();
+      document.body.removeChild(ta);
+    } catch (err) {}
+  }
+
   document.addEventListener('click', (e) => {
     const ph = e.target.closest('[data-key]');
     if (ph) { openPhoto(ph.dataset.key); return; }
@@ -166,12 +238,7 @@
       return;
     }
     const lb = e.target.closest('#lang button');
-    if (lb) {
-      lang = lb.dataset.lang;
-      try { localStorage.setItem('willow-lang', lang); } catch (err) {}
-      render();
-      return;
-    }
+    if (lb) { setLang(lb.dataset.lang); return; }
     if (e.target.id === 'copy-pass') {
       const u = UI[lang];
       const btn = e.target;
@@ -180,10 +247,11 @@
         $('copy-status').textContent = u.copied;
         setTimeout(() => { btn.textContent = u.copy; }, 1800);
       };
-      try { navigator.clipboard.writeText(INFO.wifi.password).then(done, () => {}); } catch (err) {}
+      copyText(INFO.wifi.password, done);
     }
   });
 
   lang = pickLang();
   render();
+  onScroll();
 })();
