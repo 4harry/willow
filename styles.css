@@ -206,7 +206,7 @@ footer { background: var(--surface); margin-top: 30px; }
 .foot { display: grid; gap: 26px; padding-block: 34px 52px; }
 @media (min-width: 760px) { .foot { grid-template-columns: 1fr 1fr; align-items: start; } }
 .foot h2 { margin: 0 0 12px; font: 500 30px/1.1 var(--display); }
-.wifi-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.wifi-row { display: flex; align-items: center; justify-content: flex-start; gap: 16px; flex-wrap: wrap; }
 .wifi { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
 .wifi dt { color: var(--muted); font-size: 14px; }
 .wifi dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

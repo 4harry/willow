@@ -129,13 +129,13 @@
     $('foot').innerHTML = `
       <div><h2>${esc(u.wifi)}</h2>
         <div class="wifi-row">
+          <button class="wifi-qr" type="button" id="open-wifi-qr" aria-label="${esc(u.wifiQrOpen)}">
+            <img src="img/wifi-qr.svg" width="84" height="84" alt="">
+          </button>
           <dl class="wifi">
             <dt>${esc(u.network)}</dt><dd>${esc(INFO.wifi.network)}</dd>
             <dt>${esc(u.password)}</dt><dd><span id="wifi-pass">${esc(INFO.wifi.password)}</span> <button class="btn small" type="button" id="copy-pass">${esc(u.copy)}</button><span class="vh" role="status" id="copy-status"></span></dd>
           </dl>
-          <button class="wifi-qr" type="button" id="open-wifi-qr" aria-label="${esc(u.wifiQrOpen)}">
-            <img src="img/wifi-qr.svg" width="84" height="84" alt="">
-          </button>
         </div>${visitHTML}</div>
       <div><h2>${esc(u.find)}</h2>
         <div class="links"><a class="btn fill" href="${INFO.instagram}" target="_blank" rel="noopener">${esc(u.instagram)}</a><a class="btn" href="${INFO.review}" target="_blank" rel="noopener">${esc(u.review)}</a>${mapBtn}</div>
