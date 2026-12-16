@@ -11,6 +11,7 @@ const UI = {
     vegan: 'vegansko', new: 'novo',
     photo: 'Pogledaj fotografiju', photos: 'fotografije', close: 'Zatvori', prev: 'Prethodna', next: 'Sledeća',
     wifi: 'Wi-Fi', network: 'Mreža', password: 'Lozinka', copy: 'Kopiraj', copied: '✓ Kopirano',
+    wifiQrOpen: 'Otvori Wi-Fi QR kod', wifiQrHint: 'Skenirajte kamerom drugog telefona da se povežete na Wi-Fi.', copyPass: 'Kopiraj lozinku',
     address: 'Adresa', hours: 'Radno vreme', map: 'Otvori mapu',
     find: 'Pratite nas', instagram: 'Instagram', review: 'Ostavite recenziju', skip: 'Pređi na meni',
     rsd: 'dinara', heroAlt: 'Sto sa fokačama, tartinom, kolačima i pićima iz Willow menija'
@@ -22,6 +23,7 @@ const UI = {
     vegan: 'vegan', new: 'new',
     photo: 'View photo', photos: 'photos', close: 'Close', prev: 'Previous', next: 'Next',
     wifi: 'Wi-Fi', network: 'Network', password: 'Password', copy: 'Copy', copied: '✓ Copied',
+    wifiQrOpen: 'Open Wi-Fi QR code', wifiQrHint: 'Scan with another phone camera to join Wi-Fi.', copyPass: 'Copy password',
     address: 'Address', hours: 'Hours', map: 'Open map',
     find: 'Find us', instagram: 'Instagram', review: 'Leave a review', skip: 'Skip to menu',
     rsd: 'dinars', heroAlt: 'A table with focaccia, tartine, cakes and drinks from the Willow menu'
@@ -33,6 +35,7 @@ const UI = {
     vegan: 'веган', new: 'новинка',
     photo: 'Открыть фото', photos: 'фото', close: 'Закрыть', prev: 'Предыдущее', next: 'Следующее',
     wifi: 'Wi-Fi', network: 'Сеть', password: 'Пароль', copy: 'Скопировать', copied: '✓ Скопировано',
+    wifiQrOpen: 'Открыть QR-код Wi-Fi', wifiQrHint: 'Наведите камеру другого телефона, чтобы подключиться к Wi-Fi.', copyPass: 'Скопировать пароль',
     address: 'Адрес', hours: 'Часы работы', map: 'Открыть на карте',
     find: 'Мы в сети', instagram: 'Instagram', review: 'Оставить отзыв', skip: 'Перейти к меню',
     rsd: 'динаров', heroAlt: 'Стол с фокаччей, тартином, десертами и напитками из меню Willow'

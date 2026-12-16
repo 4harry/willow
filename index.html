@@ -102,6 +102,21 @@
     </div>
   </dialog>
 
+  <dialog id="qr-dlg" class="qr-dlg" aria-labelledby="qr-title">
+    <div class="qr-head">
+      <h4 id="qr-title">Wi-Fi</h4>
+      <button class="round" type="button" id="qr-close" aria-label="Close">×</button>
+    </div>
+    <div class="qr-body">
+      <div class="qr-frame">
+        <img src="img/wifi-qr.svg" width="280" height="280" alt="Wi-Fi QR">
+      </div>
+      <p class="qr-net" id="qr-net"></p>
+      <p class="desc qr-hint" id="qr-hint"></p>
+      <button class="btn fill" type="button" id="qr-copy"></button>
+    </div>
+  </dialog>
+
   <noscript><p class="wrap">This menu needs JavaScript to load and switch languages. Please enable it.</p></noscript>
 
   <script src="menu-data.js"></script>

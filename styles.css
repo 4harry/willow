@@ -206,9 +206,17 @@ footer { background: var(--surface); margin-top: 30px; }
 .foot { display: grid; gap: 26px; padding-block: 34px 52px; }
 @media (min-width: 760px) { .foot { grid-template-columns: 1fr 1fr; align-items: start; } }
 .foot h2 { margin: 0 0 12px; font: 500 30px/1.1 var(--display); }
+.wifi-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .wifi { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
 .wifi dt { color: var(--muted); font-size: 14px; }
 .wifi dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wifi-qr {
+  flex-shrink: 0; padding: 6px; border: 1px solid var(--line); border-radius: 14px;
+  background: #ffffff; cursor: zoom-in; box-shadow: var(--shadow);
+  transition: transform .15s ease;
+}
+.wifi-qr:hover { transform: scale(1.03); }
+.wifi-qr img { width: 84px; height: 84px; display: block; }
 .visit { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--brand); background: transparent; color: var(--brand); font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; }
 .btn.fill { background: var(--panel); border-color: var(--panel); color: var(--panel-ink); }
@@ -258,6 +266,17 @@ dialog[open]::backdrop { background: rgba(6, 12, 9, .72); }
 .cap { padding: 16px 20px 22px; }
 .cap .head { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
 .cap h4 { margin: 0; font: 500 28px/1.1 var(--display); }
+
+/* Wi-Fi QR dialog */
+.qr-dlg { width: min(92vw, 380px); padding: 18px 20px 24px; }
+.qr-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.qr-head h4 { margin: 0; font: 500 30px/1.1 var(--display); }
+.qr-head .round { background: var(--surface); color: var(--ink); }
+.qr-body { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.qr-frame { background: #ffffff; padding: 12px; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.qr-frame img { width: min(68vw, 250px); height: auto; aspect-ratio: 1; }
+.qr-net { margin: 2px 0 0; font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+.qr-hint { margin: 0; max-width: 28ch; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -128,13 +128,23 @@
 
     $('foot').innerHTML = `
       <div><h2>${esc(u.wifi)}</h2>
-        <dl class="wifi">
-          <dt>${esc(u.network)}</dt><dd>${esc(INFO.wifi.network)}</dd>
-          <dt>${esc(u.password)}</dt><dd><span id="wifi-pass">${esc(INFO.wifi.password)}</span> <button class="btn small" type="button" id="copy-pass">${esc(u.copy)}</button><span class="vh" role="status" id="copy-status"></span></dd>
-        </dl>${visitHTML}</div>
+        <div class="wifi-row">
+          <dl class="wifi">
+            <dt>${esc(u.network)}</dt><dd>${esc(INFO.wifi.network)}</dd>
+            <dt>${esc(u.password)}</dt><dd><span id="wifi-pass">${esc(INFO.wifi.password)}</span> <button class="btn small" type="button" id="copy-pass">${esc(u.copy)}</button><span class="vh" role="status" id="copy-status"></span></dd>
+          </dl>
+          <button class="wifi-qr" type="button" id="open-wifi-qr" aria-label="${esc(u.wifiQrOpen)}">
+            <img src="img/wifi-qr.svg" width="84" height="84" alt="">
+          </button>
+        </div>${visitHTML}</div>
       <div><h2>${esc(u.find)}</h2>
         <div class="links"><a class="btn fill" href="${INFO.instagram}" target="_blank" rel="noopener">${esc(u.instagram)}</a><a class="btn" href="${INFO.review}" target="_blank" rel="noopener">${esc(u.review)}</a>${mapBtn}</div>
         <p class="fine">Willow coffee shop · ${esc(u.note.split('. ').slice(1).join('. '))}</p></div>`;
+    $('qr-title').textContent = u.wifi;
+    $('qr-close').setAttribute('aria-label', u.close);
+    $('qr-net').textContent = `${INFO.wifi.network} · ${INFO.wifi.password}`;
+    $('qr-hint').textContent = u.wifiQrHint;
+    $('qr-copy').textContent = u.copyPass;
     spy();
   }
 
@@ -227,7 +237,24 @@
     } catch (err) {}
   }
 
+  /* Wi-Fi QR dialog */
+  const qrDlg = $('qr-dlg');
+  $('qr-close').addEventListener('click', () => qrDlg.close());
+  qrDlg.addEventListener('click', (e) => { if (e.target === qrDlg) qrDlg.close(); });
+  $('qr-copy').addEventListener('click', () => {
+    const u = UI[lang];
+    const btn = $('qr-copy');
+    copyText(INFO.wifi.password, () => {
+      btn.textContent = u.copied;
+      setTimeout(() => { btn.textContent = u.copyPass; }, 1800);
+    });
+  });
+
   document.addEventListener('click', (e) => {
+    if (e.target.closest('#open-wifi-qr')) {
+      if (qrDlg.showModal) qrDlg.showModal(); else qrDlg.setAttribute('open', '');
+      return;
+    }
     const ph = e.target.closest('[data-key]');
     if (ph) { openPhoto(ph.dataset.key); return; }
     const a = e.target.closest('a[data-sec]');
