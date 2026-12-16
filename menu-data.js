@@ -302,7 +302,7 @@ const MENU = [
       },
       {
         id: 'beer',
-        t: { sr: 'Zanatska piva', en: 'Craft beer', ru: 'Крафтовое пиво' },
+        t: { sr: 'Pivo', en: 'Beer', ru: 'Пиво' },
         items: [
           { n: { sr: 'Kabinet Brka', en: 'Kabinet Brka', ru: 'Kabinet Brka' }, v: '0,33 l', p: '440' },
           { n: { sr: 'Kabinet Wanna Bee Lee', en: 'Kabinet Wanna Bee Lee', ru: 'Kabinet Wanna Bee Lee' }, v: '0,33 l', p: '440' }
